@@ -1,0 +1,188 @@
+<UserControl x:Class="YahuiSys.UI.Tabs.SoftwareTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:YahuiSys.Models"
+             Loaded="SoftwareTab_Loaded"
+             Background="{StaticResource AppBackgroundBrush}">
+    <UserControl.Resources>
+        <Style x:Key="SectionExpanderStyle" TargetType="Expander">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style x:Key="UninstallButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#DC2626" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="14,12"
+                Margin="0,0,0,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentSoftBrush}"
+                            CornerRadius="8"
+                            Padding="8"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center">
+                        <Path Style="{StaticResource LucideIconPathStyle}"
+                              Data="{StaticResource IconCpuGeo}"
+                              Width="20"
+                              Height="20" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Software — Programas Instalados y Rastros"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="StatusTextBlock"
+                                   Text="Listo"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button x:Name="RefreshButton"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource CompactIconButtonStyle}"
+                        ToolTip="Actualizar"
+                        VerticalAlignment="Center"
+                        Click="RefreshButton_Click">
+                    <Path Style="{StaticResource LucideIconPathStyle}"
+                          Data="{StaticResource IconRefreshGeo}"
+                          Stroke="#FFFFFF"
+                          Width="16"
+                          Height="16" />
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <!-- Barra de búsqueda rápida -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Buscar programa:"
+                       VerticalAlignment="Center"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="0,0,10,0" />
+
+            <TextBlock x:Name="FilterSummaryTextBlock"
+                       DockPanel.Dock="Right"
+                       Text=""
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="10,0,0,0" />
+
+            <TextBox x:Name="SearchTextBox"
+                     VerticalContentAlignment="Center"
+                     Padding="8,6"
+                     BorderBrush="{StaticResource BorderBrushSoft}"
+                     TextChanged="SearchTextBox_TextChanged"
+                     ToolTip="Filtrar programas instalados o rastros por nombre, versión, fabricante o ruta..." />
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+
+                <Expander Style="{StaticResource SectionExpanderStyle}" IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock x:Name="InstalledHeaderText"
+                                   Text="Programas Instalados Actualmente"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <DataGrid x:Name="InstalledSoftwareGrid"
+                              Style="{StaticResource AuditDataGridStyle}"
+                              Margin="0,12,0,0"
+                              MaxHeight="360">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="No" Binding="{Binding No}" Width="55" />
+                            <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Versión" Binding="{Binding Version}" Width="125" />
+                            <DataGridTextColumn Header="Fecha de instalación" Binding="{Binding InstallDateFormatted}" Width="145" />
+                            <DataGridTextColumn Header="Fecha de actualización" Binding="{Binding LastUpdateDateFormatted}" Width="155" />
+                            <DataGridTextColumn Header="Número de serie o licencia" Binding="{Binding LicenseOrSerial}" Width="185" />
+                            <DataGridTemplateColumn Header="Acción" Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type models:InstalledSoftwareInfo}">
+                                        <Button Content="Desinstalar"
+                                                Style="{StaticResource UninstallButtonStyle}"
+                                                IsEnabled="{Binding CanUninstall}"
+                                                Tag="{Binding}"
+                                                Click="UninstallButton_Click" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Expander>
+
+                <Expander Style="{StaticResource SectionExpanderStyle}" IsExpanded="False">
+                    <Expander.Header>
+                        <TextBlock x:Name="UninstalledHeaderText"
+                                   Text="Programas que Estuvieron Instalados (Rastros)"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <DataGrid x:Name="UninstalledTracesGrid"
+                              Style="{StaticResource AuditDataGridStyle}"
+                              Margin="0,12,0,0"
+                              MaxHeight="300">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="No" Binding="{Binding No}" Width="55" />
+                            <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Última versión" Binding="{Binding LastKnownVersion}" Width="130" />
+                            <DataGridTextColumn Header="Fecha detectada" Binding="{Binding DetectedDateFormatted}" Width="135" />
+                            <DataGridTextColumn Header="Rastros detectados" Binding="{Binding TracesSummary}" Width="220" />
+                            <DataGridTemplateColumn Header="Rastros" Width="125">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type models:UninstalledSoftwareTraceInfo}">
+                                        <Button Style="{StaticResource UninstallButtonStyle}"
+                                                Tag="{Binding}"
+                                                Click="RemoveTracesButton_Click">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Path Style="{StaticResource LucideIconPathStyle}"
+                                                      Data="{StaticResource IconTrashGeo}"
+                                                      Stroke="#FFFFFF"
+                                                      Width="12"
+                                                      Height="12"
+                                                      Margin="0,0,5,0" />
+                                                <TextBlock Text="Eliminar rastros" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Expander>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

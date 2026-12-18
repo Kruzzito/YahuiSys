@@ -1,0 +1,314 @@
+<UserControl x:Class="YahuiSys.UI.Tabs.MiPcTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:YahuiSys.Models"
+             Loaded="MiPcTab_Loaded"
+             Background="{StaticResource AppBackgroundBrush}">
+    <UserControl.Resources>
+        <Style x:Key="SectionExpanderStyle" TargetType="Expander">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,4,12,4" />
+        </Style>
+
+        <Style x:Key="FieldValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="Margin" Value="0,4,0,4" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado superior -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="14,12"
+                Margin="0,0,0,14">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentSoftBrush}"
+                            CornerRadius="8"
+                            Padding="8"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center">
+                        <Path Style="{StaticResource LucideIconPathStyle}"
+                              Data="{StaticResource IconMonitorGeo}"
+                              Width="20"
+                              Height="20" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Mi PC — Información General"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="StatusTextBlock"
+                                   Text="Listo"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button x:Name="RefreshButton"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource CompactIconButtonStyle}"
+                        ToolTip="Actualizar (rápido)"
+                        VerticalAlignment="Center"
+                        Click="RefreshButton_Click">
+                    <Path Style="{StaticResource LucideIconPathStyle}"
+                          Data="{StaticResource IconRefreshGeo}"
+                          Stroke="#FFFFFF"
+                          Width="16"
+                          Height="16" />
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+
+                <!-- 1. Información General -->
+                <Expander Style="{StaticResource SectionExpanderStyle}" IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="Información General del Equipo"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="210" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="210" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Nombre del equipo:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="MachineNameText" Grid.Row="0" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Dominio / Grupo:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="DomainText" Grid.Row="0" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="MAC Ethernet:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="EthernetMacText" Grid.Row="1" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="MAC Wi-Fi:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="WifiMacText" Grid.Row="1" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="MAC Bluetooth:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="BluetoothMacText" Grid.Row="2" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Fabricante:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="ManufacturerText" Grid.Row="2" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Modelo:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="ModelText" Grid.Row="3" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="2" Text="Serie (BIOS):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="SerialText" Grid.Row="3" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Sistema operativo:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="OsNameText" Grid.Row="4" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="2" Text="Versión / Compilación:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="OsVersionText" Grid.Row="4" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Arquitectura:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="OsArchitectureText" Grid.Row="5" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="2" Text="Usuario actual:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="CurrentUserText" Grid.Row="5" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Último inicio:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="LastBootText" Grid.Row="6" Grid.Column="1" Text="—" Style="{StaticResource FieldValueStyle}" />
+
+                        <TextBlock Grid.Row="6" Grid.Column="2" Text="Tiempo activo:" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock x:Name="UptimeText" Grid.Row="6" Grid.Column="3" Text="—" Style="{StaticResource FieldValueStyle}" />
+                    </Grid>
+                </Expander>
+
+                <!-- 2. Memoria RAM -->
+                <Expander Style="{StaticResource SectionExpanderStyle}" IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="Memoria RAM"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock x:Name="RamTotalTitleText" Text="Total RAM: —" FontWeight="Bold" FontSize="14" />
+                            <TextBlock x:Name="RamSlotsSummaryText" Text="—" DockPanel.Dock="Right" Foreground="{StaticResource TextSecondaryBrush}" />
+                        </DockPanel>
+
+                        <Grid Height="18" Margin="0,0,0,6">
+                            <ProgressBar x:Name="RamCombinedBar" Minimum="0" Maximum="100" Value="0" Foreground="#10B981" Background="#E2E8F0" BorderThickness="0" />
+                            <ProgressBar x:Name="RamUsedOverlayBar" Minimum="0" Maximum="100" Value="0" Foreground="#2563EB" Background="Transparent" BorderThickness="0" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock x:Name="RamUsedLegendText" Text="En uso: —" Foreground="#2563EB" FontWeight="SemiBold" Margin="0,0,18,0" />
+                            <TextBlock x:Name="RamAvailLegendText" Text="Libre: —" Foreground="#059669" FontWeight="SemiBold" />
+                        </StackPanel>
+
+                        <DataGrid x:Name="RamModulesGrid" Style="{StaticResource AuditDataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ranura" Binding="{Binding SlotLabel}" Width="120" />
+                                <DataGridTextColumn Header="Capacidad" Binding="{Binding CapacityFormatted}" Width="105" />
+                                <DataGridTextColumn Header="Velocidad" Binding="{Binding SpeedMhz}" Width="100" />
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding MemoryType}" Width="90" />
+                                <DataGridTextColumn Header="Factor" Binding="{Binding FormFactor}" Width="90" />
+                                <DataGridTextColumn Header="Fabricante" Binding="{Binding Manufacturer}" Width="130" />
+                                <DataGridTextColumn Header="No. Parte" Binding="{Binding PartNumber}" Width="*" />
+                                <DataGridTextColumn Header="No. Serie" Binding="{Binding SerialNumber}" Width="135" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Expander>
+
+                <!-- 3. Almacenamiento -->
+                <Expander Style="{StaticResource SectionExpanderStyle}" IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="Almacenamiento (Discos, USB y Unidades)"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <ItemsControl x:Name="StorageVisualItemsControl" Margin="0,0,0,10">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:StorageDeviceInfo}">
+                                    <StackPanel Margin="0,0,0,8" Visibility="{Binding ShowUsageBar, Converter={StaticResource BoolToVis}}">
+                                        <DockPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding UsageSummaryLabel}" DockPanel.Dock="Right" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                                        </DockPanel>
+                                        <ProgressBar Height="8" Minimum="0" Maximum="100" Value="{Binding UsedPercentage}" Foreground="{StaticResource AccentBrush}" Background="#E2E8F0" BorderThickness="0" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DataGrid x:Name="StorageGrid" Style="{StaticResource AuditDataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Dispositivo / Unidad" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="120" />
+                                <DataGridTextColumn Header="Interfaz" Binding="{Binding InterfaceOrBus}" Width="90" />
+                                <DataGridTextColumn Header="Formato" Binding="{Binding FileSystem}" Width="80" />
+                                <DataGridTextColumn Header="Tamaño Total" Binding="{Binding TotalSizeFormatted}" Width="105" />
+                                <DataGridTextColumn Header="Libre" Binding="{Binding FreeSpaceFormatted}" Width="95" />
+                                <DataGridTextColumn Header="Estado" Binding="{Binding Status}" Width="80" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Expander>
+
+                <!-- 4. Carpetas del Sistema y Usuarios (Opcional) -->
+                <Expander x:Name="FoldersExpander" Style="{StaticResource SectionExpanderStyle}" IsExpanded="False">
+                    <Expander.Header>
+                        <TextBlock Text="Carpetas del Sistema y Usuarios (Escaneo Profundo Opcional)"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Expander.Header>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <DockPanel Margin="0,0,0,12">
+                            <Button x:Name="ScanFoldersButton"
+                                    DockPanel.Dock="Right"
+                                    Content="Calcular y buscar usuarios"
+                                    Padding="14,7"
+                                    Background="#042433"
+                                    Foreground="#0AE2D7"
+                                    FontWeight="SemiBold"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    ToolTip="Calcula el tamaño de C:\Windows y busca perfiles en C:\Users"
+                                    Click="ScanFoldersButton_Click" />
+
+                            <TextBlock Text="Este escaneo recorre miles de archivos y puede tardar varios segundos."
+                                       VerticalAlignment="Center"
+                                       FontSize="12"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,12,0" />
+                        </DockPanel>
+
+                        <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="WindowsFolderPathText" Text="Carpeta del Sistema (C:\Windows)" FontWeight="Bold" />
+                                <TextBlock x:Name="WindowsFolderSizeText" Text="No calculado" FontSize="15" Foreground="{StaticResource AccentBrush}" Margin="0,3,0,2" />
+                                <TextBlock x:Name="WindowsFolderNotesText" Text="Pulsa 'Calcular y buscar usuarios' si deseas calcular el tamaño real." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl x:Name="UserFoldersItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:TrackedFolderInfo}">
+                                    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right"
+                                                    Content="Limpiar caché/temp"
+                                                    Padding="10,5"
+                                                    Background="#DC2626"
+                                                    Foreground="#FFFFFF"
+                                                    FontSize="11"
+                                                    FontWeight="SemiBold"
+                                                    BorderThickness="0"
+                                                    Cursor="Hand"
+                                                    VerticalAlignment="Center"
+                                                    Tag="{Binding}"
+                                                    Click="CleanUserFolderButton_Click" />
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" />
+                                                <TextBlock Text="{Binding FolderPath}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                                <TextBlock FontSize="12" Margin="0,3,0,0">
+                                                    <Run Text="Tamaño: " FontWeight="SemiBold" />
+                                                    <Run Text="{Binding TotalSizeKbFormatted}" />
+                                                    <Run Text="  ·  Archivos: " FontWeight="SemiBold" />
+                                                    <Run Text="{Binding FileCount}" />
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding LastCleanMessage}" FontSize="11" Foreground="#059669" FontWeight="SemiBold" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Expander>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
