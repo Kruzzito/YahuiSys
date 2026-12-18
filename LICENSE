@@ -1,0 +1,42 @@
+LICENCIA DE USO — YahuiSys
+Copyright (c) 2026 Mixteco Studio. Todos los derechos reservados.
+
+Por la presente se concede permiso, de forma gratuita, a cualquier persona o
+organización que obtenga una copia oficial de este software y sus archivos de
+documentación asociados (el "Software"), para utilizar y ejecutar el Software
+únicamente con fines personales, educativos, de soporte técnico interno o no
+comerciales, sujeto a las siguientes condiciones obligatorias:
+
+1. PROHIBICIÓN DE MODIFICACIÓN Y OBRAS DERIVADAS:
+   No se permite modificar, adaptar, traducir, aplicar ingeniería inversa,
+   descompilar, desensamblar ni crear obras derivadas basadas en este Software
+   o su código fuente sin la autorización previa y por escrito de Mixteco Studio.
+
+2. PROHIBICIÓN DE USO COMERCIAL Y LUCRO:
+   No se permite vender, alquilar, sublicenciar, distribuir como parte de un
+   producto o servicio de pago, ni lucrar de ninguna forma con este Software o
+   su código fuente sin el consentimiento expreso y por escrito de Mixteco Studio.
+
+3. ATRIBUCIÓN Y CRÉDITOS OBLIGATORIOS:
+   En cualquier referencia pública, presentación, reseña, distribución autorizada
+   o uso institucional del Software, deberá otorgarse el crédito visible y
+   correspondiente a:
+     Mixteco Studio — https://mixtecostudio-41581.web.app/
+     Repositorio oficial — https://github.com/Kruzzito/YahuiSys
+
+4. COMPONENTES DE TERCEROS:
+   Este Software hace uso o integra referencias a herramientas y librerías de
+   terceros, cada una sujeta a su propia licencia original:
+   - TShark / Wireshark (GPLv2) — https://www.wireshark.org/
+   - Lucide Icons (ISC License) — https://lucide.dev/
+   - ClosedXML / .NET Runtime (MIT License) — https://github.com/ClosedXML/ClosedXML
+   - WMI / System.Management (Microsoft)
+
+5. EXENCIÓN DE GARANTÍA:
+   EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA
+   O IMPLÍCITA. EN NINGÚN CASO MIXTECO STUDIO O LOS AUTORES SERÁN RESPONSABLES
+   POR RECLAMACIONES, DAÑOS U OTRAS RESPONSABILIDADES DERIVADAS DEL USO DEL
+   SOFTWARE.
+
+Para solicitudes de autorización comercial, licencias extendidas o permisos
+especiales, contacta a Mixteco Studio a través de su sitio web oficial.
