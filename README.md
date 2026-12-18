@@ -24,12 +24,13 @@
 
 ---
 
-## Descarga y uso
-
-1. Ve a la sección de [**Releases**](https://github.com/Kruzzito/YahuiSys/releases) y descarga la versión más reciente.
-2. Ejecuta `YahuiSys.exe` (acepta el aviso de permisos de administrador de Windows).
-3. Pulsa el botón de **Recopilar todo** (esquina inferior derecha) o actualiza individualmente cada pestaña.
-4. Pulsa el botón de **Exportar a Excel** para guardar tu reporte `.xlsx`.
+### Descarga e instalación
+1. En la sección de [**Releases**](https://github.com/Kruzzito/YahuiSys/releases), descarga el archivo **`.zip`** de la última versión.
+2. Haz clic derecho sobre el archivo descargado y selecciona **Extraer todo...** (o descomprímelo con WinRAR / 7-Zip) en la carpeta que prefieras.
+3. Abre la carpeta descomprimida y haz doble clic en **`YahuiSys.exe`** (no lo ejecutes directamente desde dentro del `.zip`, ya que necesita sus archivos acompañantes para funcionar).
+4. Acepta el aviso de **Control de cuentas de usuario (UAC)** de Windows para iniciar con permisos de administrador.
+5. Pulsa el botón de **Recopilar todo** (esquina inferior derecha) o actualiza individualmente cada pestaña.
+6. Pulsa el botón de **Exportar a Excel** para guardar tu reporte `.xlsx`.
 
 ---
 
