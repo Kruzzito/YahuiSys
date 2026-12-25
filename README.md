@@ -15,7 +15,6 @@
   <img src="Assets/screenshots/Captura05.PNG" alt="Captura 05" width="75%" />
 </p>
 
-> 💡 *Ajusta la extensión (`.png`, `.jpg` o `.webp`) y las etiquetas de cada captura si tus archivos usan otro formato.*
 
 ---
 
