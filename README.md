@@ -8,11 +8,11 @@
 
 | Vista general | Diagnóstico y detalle |
 | :---: | :---: |
-| ![Captura 01](Assets/screenshots/Captura01.png) | ![Captura 02](Assets/screenshots/Captura02.png) |
-| ![Captura 03](Assets/screenshots/Captura03.png) | ![Captura 04](Assets/screenshots/Captura04.png) |
+| ![Captura 01](Assets/screenshots/Captura01.PNG) | ![Captura 02](Assets/screenshots/Captura02.PNG) |
+| ![Captura 03](Assets/screenshots/Captura03.PNG) | ![Captura 04](Assets/screenshots/Captura04.PNG) |
 
 <p align="center">
-  <img src="Assets/screenshots/Captura05.png" alt="Captura 05" width="75%" />
+  <img src="Assets/screenshots/Captura05.PNG" alt="Captura 05" width="75%" />
 </p>
 
 > 💡 *Ajusta la extensión (`.png`, `.jpg` o `.webp`) y las etiquetas de cada captura si tus archivos usan otro formato.*
