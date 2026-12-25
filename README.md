@@ -6,7 +6,6 @@
 
 ## 📸 Capturas de pantalla
 
-| :---: | :---: |
 | ![Captura 01](Assets/screenshots/Captura01.PNG) | ![Captura 02](Assets/screenshots/Captura02.PNG) |
 | ![Captura 03](Assets/screenshots/Captura03.PNG) | ![Captura 04](Assets/screenshots/Captura04.PNG) |
 
